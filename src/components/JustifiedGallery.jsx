@@ -1,0 +1,74 @@
+import { useLayoutEffect, useRef, useState } from 'react'
+import Shuffle from './Shuffle.jsx'
+import useImageRatios from '../useImageRatios.js'
+
+const GAP = 24
+
+export default function JustifiedGallery({ items, firstRowHeight, maxRowHeight = Infinity }) {
+  const ref = useRef(null)
+  const width = useWidth(ref)
+  const ratios = useImageRatios(items.flatMap((it) => (it.slides ? it.slides.map((s) => s.url) : [it.url])))
+  const urlOf = (it) => (it.slides ? it.slides[0].url : it.url)
+
+  const target = Math.min(520, window.innerHeight * 0.6, maxRowHeight)
+  const first = Math.min(firstRowHeight ?? target, maxRowHeight)
+  const ratioOf = (it) => ratios[urlOf(it)] ?? 4 / 3
+  const rows = !width ? []
+    : width < 600 ? items.map((it) => ({ items: [it], height: width / ratioOf(it) }))
+    : layoutRows(items, ratioOf, width, (i) => (i === 0 ? first : target), maxRowHeight)
+
+  return (
+    <div className="justified" ref={ref}>
+      {rows.map((row) => (
+        <div key={row.items[0].key} className="justified-row" style={{ height: row.height }}>
+          {row.items.map((it) => (
+            <div
+              key={it.key}
+              className="tile"
+              style={{ width: ratioOf(it) * row.height }}
+              onClick={it.onClick}
+            >
+              {it.slides
+                ? <Shuffle slides={it.slides} />
+                : <img src={it.url} alt={it.caption ?? ''} loading="lazy" />}
+            </div>
+          ))}
+        </div>
+      ))}
+    </div>
+  )
+}
+
+function layoutRows(items, ratioOf, width, targetFor, maxRowHeight) {
+  const rows = []
+  let row = []
+  let ratioSum = 0
+  for (const it of items) {
+    row.push(it)
+    ratioSum += ratioOf(it)
+    const gaps = (row.length - 1) * GAP
+    if (ratioSum * targetFor(rows.length) + gaps >= width) {
+      rows.push({ items: row, height: (width - gaps) / ratioSum })
+      row = []
+      ratioSum = 0
+    }
+  }
+  if (row.length) {
+    const t = targetFor(rows.length)
+    const maxStretch = Math.min(rows.length === 0 ? t : t * 1.25, maxRowHeight)
+    const fill = (width - (row.length - 1) * GAP) / ratioSum
+    rows.push({ items: row, height: fill <= maxStretch ? fill : t })
+  }
+  return rows
+}
+
+function useWidth(ref) {
+  const [width, setWidth] = useState(0)
+  useLayoutEffect(() => {
+    const el = ref.current
+    const ro = new ResizeObserver(([entry]) => setWidth(Math.floor(entry.contentRect.width)))
+    ro.observe(el)
+    return () => ro.disconnect()
+  }, [ref])
+  return width
+}
