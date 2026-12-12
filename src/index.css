@@ -1,5 +1,5 @@
 :root {
-  --page: 1600px;
+  --page: max(1600px, 80vw);
   --side: clamp(0rem, 5vw, 5rem);
 }
 body { margin: 0; padding: 1rem; font-family: "Space Grotesk", sans-serif; background: #FFF5EA; color: #D93D04; }

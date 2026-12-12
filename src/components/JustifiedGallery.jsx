@@ -11,7 +11,7 @@ export default function JustifiedGallery({ items, firstRowHeight, maxRowHeight =
   const ratios = useImageRatios(items.flatMap((it) => (it.slides ? it.slides.map((s) => s.url) : [it.url])))
   const urlOf = (it) => (it.slides ? it.slides[0].url : it.url)
 
-  const target = Math.min(rowHeight ?? Math.min(520, window.innerHeight * 0.6), maxRowHeight)
+  const target = Math.min((rowHeight ?? defaultRowHeight)(), maxRowHeight)
   const first = Math.min(firstRowHeight ?? target, maxRowHeight)
   const ratioOf = (it) => ratios[urlOf(it)] ?? 4 / 3
   const rows = !width ? []
@@ -45,6 +45,10 @@ export default function JustifiedGallery({ items, firstRowHeight, maxRowHeight =
       {children && <div className="justified-after" style={{ maxWidth: widest }}>{children}</div>}
     </div>
   )
+}
+
+function defaultRowHeight() {
+  return Math.min(window.innerWidth * 0.27, window.innerHeight * 0.6)
 }
 
 function layoutRows(items, ratioOf, width, targetFor, maxRowHeight) {

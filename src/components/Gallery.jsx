@@ -4,7 +4,7 @@ export default function Gallery({ heading, items, children }) {
   return (
     <div className="gallery">
       {heading && <h2>{heading}</h2>}
-      <JustifiedGallery items={items} rowHeight={coverRowHeight()} captions>
+      <JustifiedGallery items={items} rowHeight={coverRowHeight} captions>
         {children}
       </JustifiedGallery>
     </div>
