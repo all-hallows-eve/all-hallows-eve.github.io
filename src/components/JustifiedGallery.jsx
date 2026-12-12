@@ -1,40 +1,48 @@
 import { useLayoutEffect, useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
 import Shuffle from './Shuffle.jsx'
 import useImageRatios from '../useImageRatios.js'
 
 const GAP = 24
 
-export default function JustifiedGallery({ items, firstRowHeight, maxRowHeight = Infinity }) {
+export default function JustifiedGallery({ items, firstRowHeight, maxRowHeight = Infinity, rowHeight, captions = false, children }) {
   const ref = useRef(null)
   const width = useWidth(ref)
   const ratios = useImageRatios(items.flatMap((it) => (it.slides ? it.slides.map((s) => s.url) : [it.url])))
   const urlOf = (it) => (it.slides ? it.slides[0].url : it.url)
 
-  const target = Math.min(520, window.innerHeight * 0.6, maxRowHeight)
+  const target = Math.min(rowHeight ?? Math.min(520, window.innerHeight * 0.6), maxRowHeight)
   const first = Math.min(firstRowHeight ?? target, maxRowHeight)
   const ratioOf = (it) => ratios[urlOf(it)] ?? 4 / 3
   const rows = !width ? []
     : width < 600 ? items.map((it) => ({ items: [it], height: width / ratioOf(it) }))
     : layoutRows(items, ratioOf, width, (i) => (i === 0 ? first : target), maxRowHeight)
 
+  const rowWidth = (row) => row.items.reduce((w, it) => w + ratioOf(it) * row.height, 0) + (row.items.length - 1) * GAP
+  const widest = rows.length ? Math.max(...rows.map(rowWidth)) : undefined
+
   return (
     <div className="justified" ref={ref}>
       {rows.map((row) => (
-        <div key={row.items[0].key} className="justified-row" style={{ height: row.height }}>
-          {row.items.map((it) => (
-            <div
-              key={it.key}
-              className="tile"
-              style={{ width: ratioOf(it) * row.height }}
-              onClick={it.onClick}
-            >
-              {it.slides
-                ? <Shuffle slides={it.slides} />
-                : <img src={it.url} alt={it.caption ?? ''} loading="lazy" />}
-            </div>
-          ))}
+        <div key={row.items[0].key} className="justified-row">
+          {row.items.map((it) => {
+            const media = it.slides
+              ? <Shuffle slides={it.slides} />
+              : <img src={it.url} alt={it.caption ?? ''} loading="lazy" />
+            const inner = (
+              <>
+                <div className="tile-media" style={{ height: row.height }}>{media}</div>
+                {captions && it.caption && <div className="tile-caption">{it.caption}</div>}
+              </>
+            )
+            const style = { width: ratioOf(it) * row.height }
+            return it.to
+              ? <Link key={it.key} to={it.to} className="tile" style={style}>{inner}</Link>
+              : <div key={it.key} className="tile" style={style} onClick={it.onClick}>{inner}</div>
+          })}
         </div>
       ))}
+      {children && <div className="justified-after" style={{ maxWidth: widest }}>{children}</div>}
     </div>
   )
 }

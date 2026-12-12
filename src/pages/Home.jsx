@@ -15,8 +15,7 @@ export default function Home() {
       }))}
     >
       <p className="see-all"><Link to="/works">See all works →</Link></p>
-      <section>
-        <h2>Statement</h2>
+      <section className="statement">
         {statement.trim().split(/\n\s*\n/).map((para, i) => <p key={i}>{para}</p>)}
       </section>
     </Gallery>
