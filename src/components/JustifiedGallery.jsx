@@ -52,25 +52,36 @@ function defaultRowHeight() {
 }
 
 function layoutRows(items, ratioOf, width, targetFor, maxRowHeight) {
-  const rows = []
-  let row = []
-  let ratioSum = 0
-  for (const it of items) {
-    row.push(it)
-    ratioSum += ratioOf(it)
-    const gaps = (row.length - 1) * GAP
-    if (ratioSum * targetFor(rows.length) + gaps >= width) {
-      rows.push({ items: row, height: (width - gaps) / ratioSum })
-      row = []
-      ratioSum = 0
+  const n = items.length
+  const cost = new Array(n + 1).fill(Infinity)
+  const from = new Array(n + 1).fill(0)
+  const height = new Array(n + 1).fill(0)
+  cost[0] = 0
+  for (let j = 1; j <= n; j++) {
+    let ratioSum = 0
+    for (let i = j - 1; i >= 0; i--) {
+      ratioSum += ratioOf(items[i])
+      const t = targetFor(i === 0 ? 0 : 1)
+      const fill = (width - (j - i - 1) * GAP) / ratioSum
+      if (fill < t * 0.5 && j - i > 1) break
+      let h
+      if (j === n && fill > t) {
+        const maxStretch = Math.min(i === 0 ? t : t * 1.25, maxRowHeight)
+        h = fill <= maxStretch ? fill : t
+      } else {
+        if (fill > maxRowHeight && j - i > 1) continue
+        h = Math.min(fill, maxRowHeight)
+      }
+      const c = cost[i] + ((h - t) / t) ** 2
+      if (c < cost[j]) {
+        cost[j] = c
+        from[j] = i
+        height[j] = h
+      }
     }
   }
-  if (row.length) {
-    const t = targetFor(rows.length)
-    const maxStretch = Math.min(rows.length === 0 ? t : t * 1.25, maxRowHeight)
-    const fill = (width - (row.length - 1) * GAP) / ratioSum
-    rows.push({ items: row, height: fill <= maxStretch ? fill : t })
-  }
+  const rows = []
+  for (let j = n; j > 0; j = from[j]) rows.unshift({ items: items.slice(from[j], j), height: height[j] })
   return rows
 }
 

@@ -1,9 +1,13 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { useLayoutEffect } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
 import Home from './pages/Home.jsx'
 import Works from './pages/Works.jsx'
 import Project from './pages/Project.jsx'
 
 export default function App() {
+  const { pathname } = useLocation()
+  useLayoutEffect(() => window.scrollTo(0, 0), [pathname])
+
   return (
     <>
       <header>

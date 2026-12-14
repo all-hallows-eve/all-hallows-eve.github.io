@@ -1,6 +1,14 @@
 export const statement = `
-I am a gangster and a hustler whose work explores the intersection of gangsterness and hustling. Drawn to and inspired by gangsters and hustlers of the world, I hustle hard as hell.
+My name is Evie Pugh and I am an interdisciplinary designer based in Pittsburgh, Pennsylvania. My experience spans graphic design in print and digital publication, costume and prop design, and mixed-media artwork. I love creating thematic experiences through my work, taking inspiration from historical design including fashion, typography, music, and more. My favorite way to create is by mixing physical and digital mediums, getting hands-on with the design process and letting mediums inspire the final product. My designs are full of color, bold type, and a creative use of mixed mediums.
 `;
+
+export const featured = [
+  "forbes-fifth-28",
+  "museum-accessibility-poster",
+  "forbes-fifth-27",
+  "sweetheart-dance-flyer",
+  "joes-garage-sign",
+];
 
 export const mediums = [
   "Print Design",
@@ -15,15 +23,15 @@ export const projects = [
     slug: "forbes-fifth-28",
     title: "Forbes & Fifth — Volume 28",
     medium: "Print Design",
-    featured: true,
     completed: "April 2026",
     tools:
-      "Print Journal. Designed with Adobe InDesign, Illustrator, Photoshop.",
+      "Print Journal, 107 pages. Designed with Adobe InDesign, Illustrator, Photoshop.",
+    description:
+      "Volume 28 was my third full volume working as the Lead Designer for Forbes & Fifth, the undergraduate research journal of the University of Pittsburgh. As the sole designer for this publication, I had full creative leadership over design decisions, which required me to work closely with the editorial board to look for literary themes and visual elements from submitted works to inspire my design choices. Pulling from the bright colors and high-contrast of some of the visual artwork, as well as playing with the recurring theme of justice within written works, I landed on a bold, 1960s pop-art inspired aesthetic. Visual submissions like Typical American Woman inspired leaning into mid-century design elements, while I aimed to keep the overall design contemporary with use of negative space and type, pairing together the bold sans serif with an elegant serif script.",
     cover: "vol28-cover.webp",
     images: [
       { src: "vol28-cover.webp", caption: "Forbes & Fifth — Volume 28, cover" },
       { src: "vol28-fullcover.webp" },
-      { src: "vol28-backcover.webp" },
       { src: "vol28-americanwoman.webp" },
       { src: "vol28-cheng.webp" },
       { src: "vol28-growing.webp" },
@@ -65,7 +73,6 @@ export const projects = [
       { src: "vol25-cover.webp" },
       { src: "vol25-copy.webp" },
       { src: "vol25-ophelia.webp" },
-      { src: "vol25-seas.webp" },
       { src: "vol25-summer.webp" },
     ],
   },
@@ -73,7 +80,6 @@ export const projects = [
     slug: "period-piece-01",
     title: "The Period Piece — Issue 01",
     medium: "Digital Publication",
-    featured: true,
     completed: "September 2025",
     tools:
       "Digital Newsletter. Designed with Canva. Hand-drawn title and assets created in Procreate, Illustrator.",
@@ -211,26 +217,17 @@ export const projects = [
     slug: "grog-album-cover-dress",
     title: "“Grog” Album Cover Dress",
     medium: "Costume & Prop Design",
-    featured: true,
     completed: "October 2026",
     tools:
       "Upcycled Dress. Cotton, corduroy, felt, hand-embroidery, machine and hand sewing.",
-    cover: "grog-flatlaytopback.webp",
+    cover: "img-0018.webp",
     images: [
-      { src: "grog-flatlaytopback.webp" },
       { src: "img-0018.webp" },
       { src: "img-0046.webp" },
-      { src: "img-0062.webp" },
-      { src: "img-0238.webp" },
-      { src: "img-0239.webp" },
       { src: "img-0287.webp" },
-      { src: "img-0289.webp" },
       { src: "img-0361.webp" },
       { src: "img-0400.webp" },
       { src: "img-0542.webp" },
-      { src: "img-1083.webp" },
-      { src: "img-1088.webp" },
-      { src: "img-1093.webp" },
       { src: "img-3303.webp" },
       { src: "img-3304.webp" },
       { src: "img-3309.webp" },
@@ -252,34 +249,23 @@ export const projects = [
     images: [
       { src: "mkcover.webp" },
       { src: "img-7957.webp" },
-      { src: "img-8009.webp" },
       { src: "img-8015.webp" },
       { src: "img-8052.webp" },
       { src: "img-8074.webp" },
       { src: "img-8105.webp" },
       { src: "img-8137.webp" },
-      { src: "img-8162.webp" },
-      { src: "img-8192.webp" },
-      { src: "img-8193.webp" },
       { src: "img-8200.webp" },
-      { src: "img-8211.webp" },
-      { src: "img-8212.webp" },
       { src: "img-8216.webp" },
       { src: "img-8220.webp" },
-      { src: "img-8236.webp" },
       { src: "img-8238.webp" },
       { src: "img-8242.webp" },
-      { src: "img-8246.webp" },
       { src: "img-8274.webp" },
-      { src: "img-8276.webp" },
       { src: "img-8277.webp" },
       { src: "img-8278.webp" },
       { src: "img-8303.webp" },
-      { src: "img-8319.webp" },
       { src: "img-9048.webp" },
       { src: "img-9053.webp" },
       { src: "img-9054.webp" },
-      { src: "img-9075.webp" },
       { src: "img-9105.webp" },
       { src: "img-9112.webp" },
     ],
@@ -310,13 +296,8 @@ export const projects = [
     cover: "img-5379.webp",
     images: [
       { src: "img-5379.webp" },
-      { src: "img-0227.webp" },
-      { src: "img-7294.webp" },
       { src: "img-9523.webp" },
-      { src: "img-9525.webp" },
-      { src: "img-9531.webp" },
       { src: "img-9534.webp" },
-      { src: "img-9539.webp" },
       { src: "img-9765.webp" },
       { src: "img-9895.webp" },
       { src: "img-9947.webp" },
@@ -328,4 +309,29 @@ export const projects = [
 
 export function imageUrl(project, file) {
   return `${import.meta.env.BASE_URL}projects/${project.slug}/${file}`;
+}
+
+function visibleImages(project) {
+  return project.images
+    .flatMap((e) =>
+      e.slides
+        ? e.slides.map((x) => (typeof x === "string" ? { src: x } : x))
+        : [e],
+    )
+    .filter((e) => !e.hidden);
+}
+
+export function coverOf(project) {
+  const visible = visibleImages(project);
+  return visible.some((e) => e.src === project.cover)
+    ? project.cover
+    : visible[0]?.src;
+}
+
+export function leadFiles(project) {
+  const visible = visibleImages(project).map((e) => e.src);
+  const shown = (project.main ?? [project.cover]).filter((f) =>
+    visible.includes(f),
+  );
+  return shown.length ? shown : [coverOf(project)];
 }
