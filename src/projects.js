@@ -47,7 +47,7 @@ export const projects = [
     medium: "Print Design",
     completed: "January 2026",
     tools:
-      "Print Journal. Designed with Adobe InDesign, Illustrator, Photoshop. Hand-drawn assets created with Procreate, Illustrator.",
+      "Print Journal, 116 pages. Designed with Adobe Indesign, Illustrator, Photoshop. Hand-drawn assets created with Procreate, Illustrator.",
     cover: "vol27-cover.webp",
     images: [
       { src: "vol27-cover.webp" },
